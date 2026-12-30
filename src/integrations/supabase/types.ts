@@ -14,13 +14,159 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      orders: {
+        Row: {
+          access_token: string
+          created_at: string
+          customer_email: string
+          customer_name: string
+          customer_phone: string
+          id: string
+          mpesa_checkout_request_id: string | null
+          mpesa_merchant_request_id: string | null
+          mpesa_receipt_code: string | null
+          paid_at: string | null
+          payment_status: string
+          quantity: number
+          ticket_name: string
+          ticket_type_id: string
+          total_kes: number
+          unit_price_kes: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_token?: string
+          created_at?: string
+          customer_email: string
+          customer_name: string
+          customer_phone: string
+          id?: string
+          mpesa_checkout_request_id?: string | null
+          mpesa_merchant_request_id?: string | null
+          mpesa_receipt_code?: string | null
+          paid_at?: string | null
+          payment_status?: string
+          quantity: number
+          ticket_name: string
+          ticket_type_id: string
+          total_kes: number
+          unit_price_kes: number
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          created_at?: string
+          customer_email?: string
+          customer_name?: string
+          customer_phone?: string
+          id?: string
+          mpesa_checkout_request_id?: string | null
+          mpesa_merchant_request_id?: string | null
+          mpesa_receipt_code?: string | null
+          paid_at?: string | null
+          payment_status?: string
+          quantity?: number
+          ticket_name?: string
+          ticket_type_id?: string
+          total_kes?: number
+          unit_price_kes?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_ticket_type_id_fkey"
+            columns: ["ticket_type_id"]
+            isOneToOne: false
+            referencedRelation: "ticket_types"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ticket_types: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          max_per_order: number
+          name: string
+          price_kes: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          max_per_order?: number
+          name: string
+          price_kes: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          max_per_order?: number
+          name?: string
+          price_kes?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_ticket_order: {
+        Args: {
+          p_customer_email: string
+          p_customer_name: string
+          p_customer_phone: string
+          p_quantity: number
+          p_ticket_type_id: string
+        }
+        Returns: {
+          access_token: string
+          order_id: string
+          quantity: number
+          ticket_name: string
+          total_kes: number
+          unit_price_kes: number
+        }[]
+      }
+      read_ticket_order: {
+        Args: { p_access_token: string; p_order_id: string }
+        Returns: {
+          created_at: string
+          customer_email: string
+          customer_name: string
+          customer_phone: string
+          mpesa_checkout_request_id: string
+          mpesa_merchant_request_id: string
+          mpesa_receipt_code: string
+          order_id: string
+          paid_at: string
+          payment_status: string
+          quantity: number
+          ticket_name: string
+          total_kes: number
+          unit_price_kes: number
+        }[]
+      }
+      record_mpesa_checkout: {
+        Args: {
+          p_access_token: string
+          p_checkout_request_id: string
+          p_merchant_request_id: string
+          p_order_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never
