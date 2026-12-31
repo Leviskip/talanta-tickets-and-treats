@@ -165,3 +165,25 @@
   .zone-card.selected { @apply border-primary bg-primary/5 ring-1 ring-primary; }
   .event-heading { @apply bg-primary text-primary-foreground; }
 }
+
+@font-face { font-family: 'Talanta Display'; src: url("/__l5e/assets-v1/ac27f209-2a7f-4781-8fdb-1c78e3cacd86/anton.woff2") format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+:root, .dark {
+  --hero-surface: oklch(0.15 0.009 285);
+  --hero-ink: oklch(0.99 0 0);
+  --hero-shade: oklch(0.12 0.009 285 / 0.94);
+  --hero-clear: oklch(0.12 0.009 285 / 0.12);
+}
+@layer components {
+  .display-heading { font-family: 'Talanta Display', Impact, sans-serif; font-weight: 400; }
+  .homepage-opening { position: relative; isolation: isolate; overflow: hidden; background: var(--hero-surface); color: var(--hero-ink); }
+  .homepage-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+  .homepage-shade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--hero-shade) 0%, var(--hero-shade) 22%, var(--hero-clear) 85%); }
+  .homepage-buy { background: var(--hero-ink); color: var(--hero-surface); transition: opacity 150ms; }
+  .homepage-buy:hover { opacity: 0.85; }
+  .homepage-section { background: color-mix(in oklab, var(--background) 70%, var(--secondary)); }
+  .hospitality-card { @apply border border-border bg-card p-6; }
+}
+@media (max-width: 639px) {
+  .homepage-photo { object-position: 62% bottom; }
+  .homepage-shade { background: linear-gradient(90deg, var(--hero-shade), color-mix(in oklab, var(--hero-shade) 70%, transparent)); }
+}

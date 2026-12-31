@@ -1,12 +1,17 @@
 import { createFileRoute, Link, useRouter, type ErrorComponentProps } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { ArrowRight, CalendarDays, MapPin, Minus, Plus, Ticket, ShieldCheck } from 'lucide-react';
+import { ArrowRight, MapPin, Minus, Plus, Ticket, ShieldCheck } from 'lucide-react';
+import stadiumNight from '@/assets/stadium-night.webp.asset.json';
+import stadiumExterior from '@/assets/stadium-exterior.webp.asset.json';
+import bayernCrest from '@/assets/bayern.webp.asset.json';
+import ajaxCrest from '@/assets/ajax.webp.asset.json';
+import headingFont from '@/assets/anton.woff2.asset.json';
 import kenyanFlag from '@/assets/kenyan-flag.png.asset.json';
 import { catalogOptions, kes, ticketQuote } from '@/lib/ticketing';
 
 export const Route = createFileRoute('/')({
-  head: () => ({ meta: [
+  head: () => ({ links: [{ rel: 'preload', href: headingFont.url, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' }], meta: [
     { title: 'Bayern Munich vs Ajax tickets | Talanta Sports City' },
     { name: 'description', content: 'Explore ticket zones and availability for Bayern Munich vs Ajax at Raila Odinga International Stadium, Nairobi.' },
     { property: 'og:title', content: 'Bayern Munich vs Ajax | Talanta Sports City' },
@@ -34,13 +39,31 @@ function Index() {
   const available = data.zones.filter(z => z.availability === 'available' && z.seats_remaining > 0);
   const sold = data.zones.filter(z => z.availability !== 'available' || z.seats_remaining === 0);
   return <div className="min-h-screen bg-background">
-    <header className="border-b border-border bg-card"><div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-6 sm:px-8"><Link to="/" className="text-lg font-black tracking-tight">TALANTA <span className="font-normal text-muted-foreground">SPORTS CITY</span></Link><Link to="/admin" className="text-sm text-muted-foreground underline-offset-4 hover:underline">Manage tickets</Link></div></header>
-    <main className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
-      <section className="event-heading mt-8 rounded-2xl px-6 py-9 sm:px-10 sm:py-12">
-        <p className="mb-5 text-xs font-bold uppercase tracking-[0.24em]">Nairobi · 05 January 2027</p>
-        <h1 className="max-w-3xl text-4xl font-black tracking-tight sm:text-6xl">Bayern Munich <span className="font-light opacity-60">vs</span> Ajax</h1>
-        <div className="mt-8 flex flex-col gap-3 text-sm sm:flex-row sm:gap-8"><p className="flex items-center gap-2"><CalendarDays size={17}/> Tue 5 Jan 2027 · 11:00 EAT</p><p className="flex items-center gap-2"><MapPin size={17}/> {data.settings.venue}</p></div>
+    <section className="homepage-opening">
+      <img src={stadiumNight.url} alt="Raila Odinga International Stadium illuminated at night" width={1440} height={1728} fetchPriority="high" className="homepage-photo"/>
+      <div className="homepage-shade"/>
+      <header className="relative z-10"><div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-5 sm:px-8"><Link to="/" className="display-heading text-lg tracking-wide">TALANTA SPORTS CITY</Link><nav aria-label="Main navigation" className="flex items-center gap-5 text-sm"><a href="#match-info" className="hidden opacity-80 hover:opacity-100 sm:block">Match info</a><a href="#stadium" className="hidden opacity-80 hover:opacity-100 sm:block">About</a><a href="#tickets" className="ticket-button rounded-sm">Tickets</a></nav></div></header>
+      <div id="match-info" className="relative z-10 mx-auto max-w-5xl px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-20">
+        <div className="mb-7 flex items-center gap-5"><img src={bayernCrest.url} alt="Bayern Munich crest" width={84} height={84} className="size-16 object-contain sm:size-20"/><span className="h-14 border-l border-current opacity-40"/><img src={ajaxCrest.url} alt="Ajax crest" width={84} height={84} className="size-16 object-contain sm:size-20"/></div>
+        <h1 className="display-heading max-w-2xl text-5xl uppercase leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">Bayern Munich<br/>vs Ajax</h1>
+        <p className="mt-6 text-sm font-semibold">Tue 5 Jan 2027 · Gates open at 11:00</p>
+        <p className="mt-1 text-sm opacity-80">{data.settings.venue}</p>
+        <a href="#tickets" className="homepage-buy mt-7 inline-flex items-center gap-4 px-7 py-4 text-sm font-bold">Buy tickets <ArrowRight size={16}/></a>
+        <p className="mt-3 text-xs opacity-80">Available tickets from <strong>KSh 15,000</strong> per seat · <a href="#tickets" className="underline underline-offset-2">All prices</a></p>
+      </div>
+    </section>
+    <main>
+      <section id="stadium" className="mx-auto grid max-w-5xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
+        <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">The Stadium</p><h2 className="display-heading mt-3 text-4xl uppercase leading-tight sm:text-5xl">Raila Odinga<br/>International Stadium</h2><p className="mt-5 max-w-xl leading-7 text-muted-foreground">Welcome to the Raila Odinga International Stadium, a 60,000-seat venue built for the passion of sports and the energy of live entertainment. This is where Kenya’s sporting ambition meets the world.</p><dl className="mt-7 flex flex-wrap gap-8"><div><dt className="display-heading text-3xl">60,000</dt><dd className="mt-1 text-xs text-muted-foreground">seats</dd></div><div><dt className="display-heading text-3xl">Ngong Rd</dt><dd className="mt-1 text-xs text-muted-foreground">Nairobi</dd></div><div><dt className="display-heading text-3xl">AFCON</dt><dd className="mt-1 text-xs text-muted-foreground">2027 co-host</dd></div></dl></div>
+        <img src={stadiumExterior.url} alt="The stadium’s white latticed facade with Kenyan shields on a sunny day" width={1200} height={800} loading="lazy" className="aspect-[3/2] w-full object-cover"/>
       </section>
+      <section className="homepage-section border-y border-border"><div className="mx-auto max-w-5xl px-5 py-14 sm:px-8"><h2 className="display-heading text-4xl uppercase">Hospitality</h2><div className="mt-7 grid gap-4 md:grid-cols-3">
+        <article className="hospitality-card"><p className="text-xs font-semibold uppercase tracking-widest text-primary">Gold F01 to Gold F05</p><h3 className="display-heading mt-4 text-3xl uppercase">Gold</h3><p className="mt-2 text-sm font-semibold">Elevated Match-Day Hospitality</p><p className="mt-4 text-sm leading-6 text-muted-foreground">Access to the Gold Hospitality Suite and an official match ticket with seating in a premium stadium location.</p><a href="#tickets" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">Explore levels <ArrowRight size={15}/></a></article>
+        <article className="hospitality-card"><p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Level 2 · main stand</p><h3 className="display-heading mt-4 text-3xl uppercase">Platinum</h3><p className="mt-2 text-sm font-semibold">Premium Match-Day Hospitality</p><p className="mt-4 text-sm leading-6 text-muted-foreground">Exclusive VIP entrance and access to the Platinum Hospitality Lounge within the stadium.</p><p className="mt-6 text-xs font-semibold text-muted-foreground">Sold out</p></article>
+        <article className="hospitality-card"><p className="text-xs font-semibold uppercase tracking-widest text-primary">Level 3 · whole box</p><h3 className="display-heading mt-4 text-3xl uppercase">Skybox</h3><p className="mt-2 text-sm font-semibold">Your own match-day space</p><p className="mt-4 text-sm leading-6 text-muted-foreground">Your own box, sold whole. Every seat in it is yours. Boxes 301–350 surround the stadium.</p><p className="mt-6 text-xs font-semibold text-primary">Reserve by e-mail · no published price</p></article>
+      </div></div></section>
+      <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8"><h2 className="display-heading text-4xl uppercase">Getting there</h2><div className="mt-7 grid gap-8 sm:grid-cols-2"><div className="border-l-2 border-primary pl-5"><h3 className="font-semibold">Address</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">Raila Odinga International Stadium, Talanta Sports City, Ngong Rd, Nairobi. Your gate and entrance are printed on your ticket.</p><a href="https://www.google.com/maps/dir/?api=1&destination=-1.30611,36.75028" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">Get directions <MapPin size={15}/></a></div><div className="border-l-2 border-border pl-5"><h3 className="font-semibold">Flying in</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">Fly to Jomo Kenyatta International Airport (NBO), then drive about 25 km to the stadium.</p></div></div></section>
+      <section id="tickets" className="mx-auto max-w-5xl scroll-mt-6 border-t border-border px-5 pb-16 pt-5 sm:px-8">
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section aria-labelledby="zones-heading">
           <div className="mb-6 flex items-center justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-widest text-primary">Tickets</p><h2 id="zones-heading" className="mt-1 text-2xl font-bold">Choose your zone</h2></div><span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium">Phase 2</span></div>
@@ -59,6 +82,13 @@ function Index() {
           <p className="mt-5 text-xs leading-5 text-muted-foreground">Availability supplied from talantasportscity.com on 31 Dec 2026; maintained by the event administrator.</p>
         </aside>
       </div>
-    </main><footer className="border-t border-border bg-card px-6 py-5"><div className="mx-auto flex max-w-6xl items-center justify-between gap-4"><p className="text-xs text-muted-foreground">Talanta Sports City · Nairobi, Kenya</p><img src={kenyanFlag.url} alt="Kenyan flag" width={204} height={250} className="h-12 w-auto object-contain"/></div></footer>
+      </section>
+      <section className="homepage-section border-t border-border"><div className="mx-auto max-w-5xl px-5 py-14 sm:px-8"><h2 className="display-heading mb-7 text-4xl uppercase">Questions</h2><div className="grid gap-x-10 md:grid-cols-2">{[
+        ['How do I get my tickets?', 'The reference site delivers tickets by SMS and e-mail after payment. Payment and ticket delivery are not yet connected on this app.'],
+        ['Can I sit next to my friends?', 'Choose up to 4 tickets in this app. Seat allocation is not connected yet, so adjacent seats are not guaranteed or reserved here.'],
+        ['What does No Re-entry mean?', 'Once you enter the stadium and your ticket is scanned, you cannot leave and return using the same ticket. Bring everything you need before entering.'],
+        ['How can I pay?', 'M-Pesa checkout is planned, with card processing awaiting a separate provider. The full total, including the configured processing fee, will be shown before payment.'],
+      ].map(([question, answer]) => <details key={question} className="border-b border-border py-5"><summary className="cursor-pointer text-sm font-semibold">{question}</summary><p className="mt-3 text-sm leading-6 text-muted-foreground">{answer}</p></details>)}</div></div></section>
+    </main><footer className="border-t border-border bg-card px-6 py-5"><div className="mx-auto flex max-w-6xl items-center justify-between gap-4"><div><p className="display-heading text-lg uppercase">Talanta Sports City</p><p className="mt-2 text-xs text-muted-foreground">Nairobi, Kenya · <Link to="/admin" className="underline underline-offset-2">Manage tickets</Link></p></div><img src={kenyanFlag.url} alt="Kenyan flag" width={204} height={250} className="h-12 w-auto object-contain"/></div></footer>
   </div>;
 }
