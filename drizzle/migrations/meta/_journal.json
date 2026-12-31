@@ -22,6 +22,20 @@
       "when": 1798705213668,
       "tag": "0002_allow_unpriced_sold_out_listings",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798705412265,
+      "tag": "0003_verified_owner_admin_onboarding",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798705502937,
+      "tag": "0004_include_processing_fee_in_order_total",
+      "breakpoints": true
     }
   ]
 }
