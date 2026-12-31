@@ -187,3 +187,15 @@
   .homepage-photo { object-position: 62% bottom; }
   .homepage-shade { background: linear-gradient(90deg, var(--hero-shade), color-mix(in oklab, var(--hero-shade) 70%, transparent)); }
 }
+
+@layer components {
+  .site-header { position: relative; z-index: 30; background: var(--hero-surface); color: var(--hero-ink); }
+  .site-mobile-navigation { background: var(--hero-surface); }
+  .site-header-home { position: absolute; top: 0; left: 0; right: 0; background: transparent; }
+  .public-copy h2 { font-family: 'Talanta Display', Impact, sans-serif; font-weight: 400; @apply mb-4 mt-9 text-3xl uppercase leading-tight; }
+  .public-copy h2:first-child { margin-top: 0; }
+  .public-copy p { @apply mb-5 text-sm leading-7 text-muted-foreground; }
+  .public-copy ul { @apply list-disc space-y-3 pl-5 text-sm leading-7 text-muted-foreground; }
+  .public-eyebrow { @apply text-xs font-semibold uppercase tracking-widest text-primary; }
+  .public-outline-button { @apply inline-flex items-center justify-center border border-border bg-card px-5 py-3 text-sm font-semibold transition-colors hover:border-primary hover:text-primary; }
+}

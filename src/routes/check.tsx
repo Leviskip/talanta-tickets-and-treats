@@ -1,0 +1,7 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ShieldCheck } from 'lucide-react';
+import { PublicPage, publicPageHead } from '@/components/public-page';
+export const Route = createFileRoute('/check')({ head: () => publicPageHead('Check a ticket', 'Use the official Talanta Sports City ticket checker; validation is not connected in this app.'), component: Check });
+function Check() {
+  return <PublicPage title="Check a ticket" intro="Check validity through the official ticket service before relying on an admission pass."><section className="max-w-2xl border border-border bg-card p-7 sm:p-10"><ShieldCheck className="text-primary" size={32}/><h2 className="display-heading mt-6 text-3xl uppercase">Official ticket validation</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">This app has no connected ticket validator and cannot confirm a ticket’s status. Your ticket number is on the official ticket PDF or ticket page. Do not publish its QR code, booking reference or sign-in code.</p><a href="https://talantasportscity.com/check" target="_blank" rel="noopener noreferrer" className="ticket-button mt-6 rounded-sm">Open official ticket checker ↗</a><p className="mt-4 text-xs text-muted-foreground">Opens talantasportscity.com, a separate service.</p><Link to="/account/tickets" className="mt-6 inline-block text-sm font-semibold text-primary">My ticket access options →</Link></section></PublicPage>;
+}

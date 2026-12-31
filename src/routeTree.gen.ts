@@ -10,12 +10,45 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AccreditationRouteImport } from './routes/accreditation'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CheckRouteImport } from './routes/check'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as HospitalityRouteImport } from './routes/hospitality'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TicketingTermsRouteImport } from './routes/ticketing-terms'
+import { Route as AccountIndexRouteImport } from './routes/account.index'
+import { Route as AccountTicketsRouteImport } from './routes/account.tickets'
+import { Route as EventsFcBayernMunchenVsAfcAjaxRouteImport } from './routes/events.fc-bayern-munchen-vs-afc-ajax'
+import { Route as HospitalityIndexRouteImport } from './routes/hospitality.index'
+import { Route as HospitalityGoldRouteImport } from './routes/hospitality.gold'
+import { Route as HospitalitySkyboxRouteImport } from './routes/hospitality.skybox'
+import { Route as HospitalityVipRouteImport } from './routes/hospitality.vip'
+import { Route as EventsFcBayernMunchenVsAfcAjaxIndexRouteImport } from './routes/events.fc-bayern-munchen-vs-afc-ajax.index'
+import { Route as EventsFcBayernMunchenVsAfcAjaxSeatsRouteImport } from './routes/events.fc-bayern-munchen-vs-afc-ajax.seats'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccreditationRoute = AccreditationRouteImport.update({
+  id: '/accreditation',
+  path: '/accreditation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -28,35 +61,235 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckRoute = CheckRouteImport.update({
+  id: '/check',
+  path: '/check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HospitalityRoute = HospitalityRouteImport.update({
+  id: '/hospitality',
+  path: '/hospitality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TicketingTermsRoute = TicketingTermsRouteImport.update({
+  id: '/ticketing-terms',
+  path: '/ticketing-terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountIndexRoute = AccountIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountTicketsRoute = AccountTicketsRouteImport.update({
+  id: '/tickets',
+  path: '/tickets',
+  getParentRoute: () => AccountRoute,
+} as any)
+const EventsFcBayernMunchenVsAfcAjaxRoute =
+  EventsFcBayernMunchenVsAfcAjaxRouteImport.update({
+    id: '/events/fc-bayern-munchen-vs-afc-ajax',
+    path: '/events/fc-bayern-munchen-vs-afc-ajax',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HospitalityIndexRoute = HospitalityIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HospitalityRoute,
+} as any)
+const HospitalityGoldRoute = HospitalityGoldRouteImport.update({
+  id: '/gold',
+  path: '/gold',
+  getParentRoute: () => HospitalityRoute,
+} as any)
+const HospitalitySkyboxRoute = HospitalitySkyboxRouteImport.update({
+  id: '/skybox',
+  path: '/skybox',
+  getParentRoute: () => HospitalityRoute,
+} as any)
+const HospitalityVipRoute = HospitalityVipRouteImport.update({
+  id: '/vip',
+  path: '/vip',
+  getParentRoute: () => HospitalityRoute,
+} as any)
+const EventsFcBayernMunchenVsAfcAjaxIndexRoute =
+  EventsFcBayernMunchenVsAfcAjaxIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => EventsFcBayernMunchenVsAfcAjaxRoute,
+  } as any)
+const EventsFcBayernMunchenVsAfcAjaxSeatsRoute =
+  EventsFcBayernMunchenVsAfcAjaxSeatsRouteImport.update({
+    id: '/seats',
+    path: '/seats',
+    getParentRoute: () => EventsFcBayernMunchenVsAfcAjaxRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/account': typeof AccountRouteWithChildren
+  '/accreditation': typeof AccreditationRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/check': typeof CheckRoute
+  '/faq': typeof FaqRoute
+  '/hospitality': typeof HospitalityRouteWithChildren
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/ticketing-terms': typeof TicketingTermsRoute
+  '/account/tickets': typeof AccountTicketsRoute
+  '/events/fc-bayern-munchen-vs-afc-ajax': typeof EventsFcBayernMunchenVsAfcAjaxRouteWithChildren
+  '/hospitality/gold': typeof HospitalityGoldRoute
+  '/hospitality/skybox': typeof HospitalitySkyboxRoute
+  '/hospitality/vip': typeof HospitalityVipRoute
+  '/account/': typeof AccountIndexRoute
+  '/hospitality/': typeof HospitalityIndexRoute
+  '/events/fc-bayern-munchen-vs-afc-ajax/seats': typeof EventsFcBayernMunchenVsAfcAjaxSeatsRoute
+  '/events/fc-bayern-munchen-vs-afc-ajax/': typeof EventsFcBayernMunchenVsAfcAjaxIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accreditation': typeof AccreditationRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/check': typeof CheckRoute
+  '/faq': typeof FaqRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/ticketing-terms': typeof TicketingTermsRoute
+  '/account/tickets': typeof AccountTicketsRoute
+  '/hospitality/gold': typeof HospitalityGoldRoute
+  '/hospitality/skybox': typeof HospitalitySkyboxRoute
+  '/hospitality/vip': typeof HospitalityVipRoute
+  '/account': typeof AccountIndexRoute
+  '/hospitality': typeof HospitalityIndexRoute
+  '/events/fc-bayern-munchen-vs-afc-ajax/seats': typeof EventsFcBayernMunchenVsAfcAjaxSeatsRoute
+  '/events/fc-bayern-munchen-vs-afc-ajax': typeof EventsFcBayernMunchenVsAfcAjaxIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/account': typeof AccountRouteWithChildren
+  '/accreditation': typeof AccreditationRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/check': typeof CheckRoute
+  '/faq': typeof FaqRoute
+  '/hospitality': typeof HospitalityRouteWithChildren
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/ticketing-terms': typeof TicketingTermsRoute
+  '/account/tickets': typeof AccountTicketsRoute
+  '/events/fc-bayern-munchen-vs-afc-ajax': typeof EventsFcBayernMunchenVsAfcAjaxRouteWithChildren
+  '/hospitality/gold': typeof HospitalityGoldRoute
+  '/hospitality/skybox': typeof HospitalitySkyboxRoute
+  '/hospitality/vip': typeof HospitalityVipRoute
+  '/account/': typeof AccountIndexRoute
+  '/hospitality/': typeof HospitalityIndexRoute
+  '/events/fc-bayern-munchen-vs-afc-ajax/seats': typeof EventsFcBayernMunchenVsAfcAjaxSeatsRoute
+  '/events/fc-bayern-munchen-vs-afc-ajax/': typeof EventsFcBayernMunchenVsAfcAjaxIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/auth'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/account'
+    | '/accreditation'
+    | '/admin'
+    | '/auth'
+    | '/check'
+    | '/faq'
+    | '/hospitality'
+    | '/privacy'
+    | '/terms'
+    | '/ticketing-terms'
+    | '/account/tickets'
+    | '/events/fc-bayern-munchen-vs-afc-ajax'
+    | '/hospitality/gold'
+    | '/hospitality/skybox'
+    | '/hospitality/vip'
+    | '/account/'
+    | '/hospitality/'
+    | '/events/fc-bayern-munchen-vs-afc-ajax/seats'
+    | '/events/fc-bayern-munchen-vs-afc-ajax/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/auth'
-  id: '__root__' | '/' | '/admin' | '/auth'
+  to:
+    | '/'
+    | '/about'
+    | '/accreditation'
+    | '/admin'
+    | '/auth'
+    | '/check'
+    | '/faq'
+    | '/privacy'
+    | '/terms'
+    | '/ticketing-terms'
+    | '/account/tickets'
+    | '/hospitality/gold'
+    | '/hospitality/skybox'
+    | '/hospitality/vip'
+    | '/account'
+    | '/hospitality'
+    | '/events/fc-bayern-munchen-vs-afc-ajax/seats'
+    | '/events/fc-bayern-munchen-vs-afc-ajax'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/account'
+    | '/accreditation'
+    | '/admin'
+    | '/auth'
+    | '/check'
+    | '/faq'
+    | '/hospitality'
+    | '/privacy'
+    | '/terms'
+    | '/ticketing-terms'
+    | '/account/tickets'
+    | '/events/fc-bayern-munchen-vs-afc-ajax'
+    | '/hospitality/gold'
+    | '/hospitality/skybox'
+    | '/hospitality/vip'
+    | '/account/'
+    | '/hospitality/'
+    | '/events/fc-bayern-munchen-vs-afc-ajax/seats'
+    | '/events/fc-bayern-munchen-vs-afc-ajax/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AccountRoute: typeof AccountRouteWithChildren
+  AccreditationRoute: typeof AccreditationRoute
   AdminRoute: typeof AdminRoute
   AuthRoute: typeof AuthRoute
+  CheckRoute: typeof CheckRoute
+  FaqRoute: typeof FaqRoute
+  HospitalityRoute: typeof HospitalityRouteWithChildren
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
+  TicketingTermsRoute: typeof TicketingTermsRoute
+  EventsFcBayernMunchenVsAfcAjaxRoute: typeof EventsFcBayernMunchenVsAfcAjaxRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -66,6 +299,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accreditation': {
+      id: '/accreditation'
+      path: '/accreditation'
+      fullPath: '/accreditation'
+      preLoaderRoute: typeof AccreditationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -82,13 +336,178 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/check': {
+      id: '/check'
+      path: '/check'
+      fullPath: '/check'
+      preLoaderRoute: typeof CheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hospitality': {
+      id: '/hospitality'
+      path: '/hospitality'
+      fullPath: '/hospitality'
+      preLoaderRoute: typeof HospitalityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ticketing-terms': {
+      id: '/ticketing-terms'
+      path: '/ticketing-terms'
+      fullPath: '/ticketing-terms'
+      preLoaderRoute: typeof TicketingTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/': {
+      id: '/account/'
+      path: '/'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AccountIndexRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/tickets': {
+      id: '/account/tickets'
+      path: '/tickets'
+      fullPath: '/account/tickets'
+      preLoaderRoute: typeof AccountTicketsRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/events/fc-bayern-munchen-vs-afc-ajax': {
+      id: '/events/fc-bayern-munchen-vs-afc-ajax'
+      path: '/events/fc-bayern-munchen-vs-afc-ajax'
+      fullPath: '/events/fc-bayern-munchen-vs-afc-ajax'
+      preLoaderRoute: typeof EventsFcBayernMunchenVsAfcAjaxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hospitality/': {
+      id: '/hospitality/'
+      path: '/'
+      fullPath: '/hospitality/'
+      preLoaderRoute: typeof HospitalityIndexRouteImport
+      parentRoute: typeof HospitalityRoute
+    }
+    '/hospitality/gold': {
+      id: '/hospitality/gold'
+      path: '/gold'
+      fullPath: '/hospitality/gold'
+      preLoaderRoute: typeof HospitalityGoldRouteImport
+      parentRoute: typeof HospitalityRoute
+    }
+    '/hospitality/skybox': {
+      id: '/hospitality/skybox'
+      path: '/skybox'
+      fullPath: '/hospitality/skybox'
+      preLoaderRoute: typeof HospitalitySkyboxRouteImport
+      parentRoute: typeof HospitalityRoute
+    }
+    '/hospitality/vip': {
+      id: '/hospitality/vip'
+      path: '/vip'
+      fullPath: '/hospitality/vip'
+      preLoaderRoute: typeof HospitalityVipRouteImport
+      parentRoute: typeof HospitalityRoute
+    }
+    '/events/fc-bayern-munchen-vs-afc-ajax/': {
+      id: '/events/fc-bayern-munchen-vs-afc-ajax/'
+      path: '/'
+      fullPath: '/events/fc-bayern-munchen-vs-afc-ajax/'
+      preLoaderRoute: typeof EventsFcBayernMunchenVsAfcAjaxIndexRouteImport
+      parentRoute: typeof EventsFcBayernMunchenVsAfcAjaxRoute
+    }
+    '/events/fc-bayern-munchen-vs-afc-ajax/seats': {
+      id: '/events/fc-bayern-munchen-vs-afc-ajax/seats'
+      path: '/seats'
+      fullPath: '/events/fc-bayern-munchen-vs-afc-ajax/seats'
+      preLoaderRoute: typeof EventsFcBayernMunchenVsAfcAjaxSeatsRouteImport
+      parentRoute: typeof EventsFcBayernMunchenVsAfcAjaxRoute
+    }
   }
 }
 
+interface AccountRouteChildren {
+  AccountTicketsRoute: typeof AccountTicketsRoute
+  AccountIndexRoute: typeof AccountIndexRoute
+}
+
+const AccountRouteChildren: AccountRouteChildren = {
+  AccountTicketsRoute: AccountTicketsRoute,
+  AccountIndexRoute: AccountIndexRoute,
+}
+
+const AccountRouteWithChildren =
+  AccountRoute._addFileChildren(AccountRouteChildren)
+
+interface HospitalityRouteChildren {
+  HospitalityGoldRoute: typeof HospitalityGoldRoute
+  HospitalitySkyboxRoute: typeof HospitalitySkyboxRoute
+  HospitalityVipRoute: typeof HospitalityVipRoute
+  HospitalityIndexRoute: typeof HospitalityIndexRoute
+}
+
+const HospitalityRouteChildren: HospitalityRouteChildren = {
+  HospitalityGoldRoute: HospitalityGoldRoute,
+  HospitalitySkyboxRoute: HospitalitySkyboxRoute,
+  HospitalityVipRoute: HospitalityVipRoute,
+  HospitalityIndexRoute: HospitalityIndexRoute,
+}
+
+const HospitalityRouteWithChildren = HospitalityRoute._addFileChildren(
+  HospitalityRouteChildren,
+)
+
+interface EventsFcBayernMunchenVsAfcAjaxRouteChildren {
+  EventsFcBayernMunchenVsAfcAjaxSeatsRoute: typeof EventsFcBayernMunchenVsAfcAjaxSeatsRoute
+  EventsFcBayernMunchenVsAfcAjaxIndexRoute: typeof EventsFcBayernMunchenVsAfcAjaxIndexRoute
+}
+
+const EventsFcBayernMunchenVsAfcAjaxRouteChildren: EventsFcBayernMunchenVsAfcAjaxRouteChildren =
+  {
+    EventsFcBayernMunchenVsAfcAjaxSeatsRoute:
+      EventsFcBayernMunchenVsAfcAjaxSeatsRoute,
+    EventsFcBayernMunchenVsAfcAjaxIndexRoute:
+      EventsFcBayernMunchenVsAfcAjaxIndexRoute,
+  }
+
+const EventsFcBayernMunchenVsAfcAjaxRouteWithChildren =
+  EventsFcBayernMunchenVsAfcAjaxRoute._addFileChildren(
+    EventsFcBayernMunchenVsAfcAjaxRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AccountRoute: AccountRouteWithChildren,
+  AccreditationRoute: AccreditationRoute,
   AdminRoute: AdminRoute,
   AuthRoute: AuthRoute,
+  CheckRoute: CheckRoute,
+  FaqRoute: FaqRoute,
+  HospitalityRoute: HospitalityRouteWithChildren,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
+  TicketingTermsRoute: TicketingTermsRoute,
+  EventsFcBayernMunchenVsAfcAjaxRoute:
+    EventsFcBayernMunchenVsAfcAjaxRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
