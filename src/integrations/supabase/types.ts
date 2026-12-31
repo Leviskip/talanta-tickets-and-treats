@@ -27,6 +27,7 @@ export type Database = {
           mpesa_receipt_code: string | null
           paid_at: string | null
           payment_status: string
+          processing_fee_kes: number | null
           quantity: number
           ticket_name: string
           ticket_type_id: string
@@ -47,6 +48,7 @@ export type Database = {
           mpesa_receipt_code?: string | null
           paid_at?: string | null
           payment_status?: string
+          processing_fee_kes?: number | null
           quantity: number
           ticket_name: string
           ticket_type_id: string
@@ -66,6 +68,7 @@ export type Database = {
           mpesa_receipt_code?: string | null
           paid_at?: string | null
           payment_status?: string
+          processing_fee_kes?: number | null
           quantity?: number
           ticket_name?: string
           ticket_type_id?: string
@@ -83,37 +86,127 @@ export type Database = {
           },
         ]
       }
+      ticket_sections: {
+        Row: {
+          availability: string
+          description: string
+          display_order: number
+          from_price_kes: number | null
+          id: string
+          name: string
+          seats_remaining: number
+        }
+        ComputedFields: never
+        Insert: {
+          availability: string
+          description: string
+          display_order?: number
+          from_price_kes?: number | null
+          id?: string
+          name: string
+          seats_remaining?: number
+        }
+        Update: {
+          availability?: string
+          description?: string
+          display_order?: number
+          from_price_kes?: number | null
+          id?: string
+          name?: string
+          seats_remaining?: number
+        }
+        Relationships: []
+      }
       ticket_types: {
         Row: {
+          availability: string
           created_at: string
           description: string | null
+          display_order: number
           id: string
           is_active: boolean
           max_per_order: number
           name: string
           price_kes: number
+          seats_remaining: number
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          availability?: string
           created_at?: string
           description?: string | null
+          display_order?: number
           id?: string
           is_active?: boolean
           max_per_order?: number
           name: string
           price_kes: number
+          seats_remaining?: number
           updated_at?: string
         }
         Update: {
+          availability?: string
           created_at?: string
           description?: string | null
+          display_order?: number
           id?: string
           is_active?: boolean
           max_per_order?: number
           name?: string
           price_kes?: number
+          seats_remaining?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      ticketing_settings: {
+        Row: {
+          event_at: string
+          event_name: string
+          id: number
+          processing_fee_kes: number | null
+          reference_checked_at: string
+          updated_at: string
+          venue: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_at: string
+          event_name: string
+          id?: number
+          processing_fee_kes?: number | null
+          reference_checked_at: string
+          updated_at?: string
+          venue: string
+        }
+        Update: {
+          event_at?: string
+          event_name?: string
+          id?: number
+          processing_fee_kes?: number | null
+          reference_checked_at?: string
+          updated_at?: string
+          venue?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -138,6 +231,13 @@ export type Database = {
           total_kes: number
           unit_price_kes: number
         }[]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
       }
       read_ticket_order: {
         Args: { p_access_token: string; p_order_id: string }
@@ -169,7 +269,7 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -296,6 +396,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

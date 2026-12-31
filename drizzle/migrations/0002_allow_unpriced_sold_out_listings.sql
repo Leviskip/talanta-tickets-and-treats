@@ -1,0 +1,3 @@
+ALTER TABLE public.ticket_types DROP CONSTRAINT ticket_types_price_kes_check;
+ALTER TABLE public.ticket_types ADD CONSTRAINT ticket_types_price_kes_check CHECK(price_kes>0 OR (price_kes=0 AND availability='sold_out'));
+COMMENT ON COLUMN public.ticket_types.price_kes IS 'Positive chargeable KES price for available tickets; zero on sold-out reference listings means price not supplied, never free admission.';

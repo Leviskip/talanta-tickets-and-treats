@@ -1,0 +1,40 @@
+CREATE TYPE public.app_role AS ENUM ('admin');
+CREATE TABLE public.user_roles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE, role public.app_role NOT NULL, UNIQUE(user_id,role));
+GRANT SELECT ON public.user_roles TO authenticated; GRANT ALL ON public.user_roles TO service_role;
+ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY user_roles_read_own ON public.user_roles FOR SELECT TO authenticated USING (user_id = (select auth.uid()));
+CREATE FUNCTION public.has_role(_user_id uuid,_role public.app_role) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS(SELECT 1 FROM public.user_roles WHERE user_id=_user_id AND role=_role) $$;
+REVOKE EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) FROM public,anon; GRANT EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) TO authenticated,service_role;
+ALTER TABLE public.ticket_types ADD COLUMN availability text NOT NULL DEFAULT 'available', ADD COLUMN seats_remaining integer NOT NULL DEFAULT 0, ADD COLUMN display_order integer NOT NULL DEFAULT 0;
+ALTER TABLE public.ticket_types ADD CONSTRAINT ticket_availability_values CHECK (availability IN ('available','sold_out')), ADD CONSTRAINT ticket_seats_nonnegative CHECK(seats_remaining>=0);
+GRANT SELECT,UPDATE ON public.ticket_types TO authenticated; GRANT ALL ON public.ticket_types TO service_role;
+DROP POLICY ticket_types_public_active_read ON public.ticket_types;
+CREATE POLICY ticket_types_public_active_read ON public.ticket_types FOR SELECT TO anon USING(is_active=true);
+CREATE POLICY ticket_types_authenticated_read ON public.ticket_types FOR SELECT TO authenticated USING(is_active=true OR (select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY ticket_types_admin_update ON public.ticket_types FOR UPDATE TO authenticated USING((select public.has_role((select auth.uid()),'admin'))) WITH CHECK((select public.has_role((select auth.uid()),'admin')));
+CREATE TABLE public.ticketing_settings (id integer PRIMARY KEY DEFAULT 1 CHECK(id=1), event_name text NOT NULL, event_at timestamptz NOT NULL, venue text NOT NULL, processing_fee_kes integer CHECK(processing_fee_kes>=0), reference_checked_at date NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.ticketing_settings TO anon,authenticated; GRANT UPDATE(processing_fee_kes,updated_at) ON public.ticketing_settings TO authenticated; GRANT ALL ON public.ticketing_settings TO service_role;
+ALTER TABLE public.ticketing_settings ENABLE ROW LEVEL SECURITY;
+CREATE POLICY ticketing_settings_read ON public.ticketing_settings FOR SELECT TO anon,authenticated USING(true);
+CREATE POLICY ticketing_settings_admin_update ON public.ticketing_settings FOR UPDATE TO authenticated USING((select public.has_role((select auth.uid()),'admin'))) WITH CHECK((select public.has_role((select auth.uid()),'admin')));
+INSERT INTO public.ticketing_settings(id,event_name,event_at,venue,reference_checked_at) VALUES(1,'Bayern Munich vs Ajax','2027-01-05T11:00:00+03:00','Raila Odinga International Stadium, Nairobi','2026-12-31');
+CREATE TABLE public.ticket_sections(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, description text NOT NULL, availability text NOT NULL CHECK(availability IN('available','sold_out','email_only','not_on_sale')), seats_remaining integer NOT NULL DEFAULT 0 CHECK(seats_remaining>=0), from_price_kes integer CHECK(from_price_kes>=0), display_order integer NOT NULL DEFAULT 0);
+GRANT SELECT ON public.ticket_sections TO anon,authenticated; GRANT UPDATE ON public.ticket_sections TO authenticated; GRANT ALL ON public.ticket_sections TO service_role;
+ALTER TABLE public.ticket_sections ENABLE ROW LEVEL SECURITY;
+CREATE POLICY ticket_sections_read ON public.ticket_sections FOR SELECT TO anon,authenticated USING(true);
+CREATE POLICY ticket_sections_admin_update ON public.ticket_sections FOR UPDATE TO authenticated USING((select public.has_role((select auth.uid()),'admin'))) WITH CHECK((select public.has_role((select auth.uid()),'admin')));
+INSERT INTO public.ticket_sections(name,description,availability,seats_remaining,from_price_kes,display_order) VALUES
+('Level 1','Sections 101–128','available',2070,15000,1),('Level 2','25 sections, including Gold F01–F05','available',906,15000,2),('Level 4','Sections 401–435','sold_out',0,NULL,3),('Platinum','3 sections','sold_out',0,NULL,4),('Skyboxes','Boxes 301–350. Sold whole; reserve by email. No price published.','email_only',7,NULL,5),('Accessible','28 sections. Not yet on sale.','not_on_sale',0,NULL,6);
+ALTER TABLE public.orders ADD COLUMN processing_fee_kes integer CHECK(processing_fee_kes>=0);
+CREATE FUNCTION public.validate_ticket_order_inventory() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,pg_temp AS $$
+DECLARE t public.ticket_types%ROWTYPE; fee integer;
+BEGIN
+SELECT * INTO t FROM public.ticket_types WHERE id=NEW.ticket_type_id FOR SHARE;
+IF NOT FOUND OR NOT t.is_active OR t.availability<>'available' OR t.seats_remaining<NEW.quantity THEN RAISE EXCEPTION 'This ticket quantity is not available.' USING ERRCODE='22023'; END IF;
+IF NEW.quantity<1 OR NEW.quantity>4 OR NEW.quantity>t.max_per_order THEN RAISE EXCEPTION 'Choose between 1 and 4 tickets within the ticket limit.' USING ERRCODE='22023'; END IF;
+SELECT processing_fee_kes INTO fee FROM public.ticketing_settings WHERE id=1;
+IF fee IS NULL THEN RAISE EXCEPTION 'The processing fee must be configured before orders can be placed.' USING ERRCODE='22023'; END IF;
+NEW.processing_fee_kes:=fee; NEW.ticket_name:=t.name; NEW.unit_price_kes:=t.price_kes; NEW.total_kes:=t.price_kes::bigint*NEW.quantity+fee; RETURN NEW;
+END $$;
+REVOKE EXECUTE ON FUNCTION public.validate_ticket_order_inventory() FROM public,anon,authenticated;
+CREATE TRIGGER validate_ticket_order_inventory BEFORE INSERT ON public.orders FOR EACH ROW EXECUTE FUNCTION public.validate_ticket_order_inventory();

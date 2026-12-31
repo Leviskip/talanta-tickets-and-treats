@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Ticketing
+- Keep catalog and configurable fees in Lovable Cloud; enforce administrator edits through verified caller roles and RLS because browser controls are not access rules.
+- Treat section counts as a breakdown of zone inventory, not a second saleable pool; ticket quotes do not allocate or reserve seats.

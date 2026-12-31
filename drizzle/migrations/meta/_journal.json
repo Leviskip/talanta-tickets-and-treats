@@ -8,6 +8,20 @@
       "when": 1798616145854,
       "tag": "0000_create_ticket_checkout_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798705189966,
+      "tag": "0001_ticket_inventory_and_admin_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798705213668,
+      "tag": "0002_allow_unpriced_sold_out_listings",
+      "breakpoints": true
     }
   ]
 }
